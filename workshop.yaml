@@ -1,0 +1,15 @@
+name: dev
+base: ubuntu@24.04
+sdks:
+  - name: paseo
+    channel: latest/edge
+  - name: omp
+  - name: system
+    slots:
+      omp-gateway:
+        interface: tunnel
+        endpoint: localhost:4000
+      omp-gateway-token:
+        interface: secret
+        attributes:
+          service: omp-gateway

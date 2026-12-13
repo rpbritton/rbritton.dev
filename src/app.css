@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	--font-mono:
+		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+		monospace;
+}
+
+@layer base {
+	html {
+		-webkit-text-size-adjust: 100%;
+		text-rendering: optimizeLegibility;
+		@apply bg-stone-50 dark:bg-stone-950;
+	}
+
+	body {
+		@apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+	}
+
+	::selection {
+		@apply bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900;
+	}
+
+	input[type='search']::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-stone-900 dark:outline-stone-100;
+	}
+}

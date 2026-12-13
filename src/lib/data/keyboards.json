@@ -1,0 +1,268 @@
+{
+	"split": {
+		"title": "Split Keyboard",
+		"description": "A handwired, tentable split keyboard with per-key RGB, a joystick, and two USB ports.",
+		"repo": "https://github.com/rpbritton/keyboards",
+		"items": [
+			{
+				"src": "/keyboards/split/00-1600.webp",
+				"srcset": "/keyboards/split/00-400.webp 400w, /keyboards/split/00-800.webp 800w, /keyboards/split/00-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The final split keyboard put together."
+			},
+			{
+				"src": "/keyboards/split/01-1600.webp",
+				"srcset": "/keyboards/split/01-400.webp 400w, /keyboards/split/01-800.webp 800w, /keyboards/split/01-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "These pieces of acrylic were laser cut and will be the sides of the keyboard."
+			},
+			{
+				"src": "/keyboards/split/02-1600.webp",
+				"srcset": "/keyboards/split/02-400.webp 400w, /keyboards/split/02-800.webp 800w, /keyboards/split/02-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The metal plates were cut on a CNC machine."
+			},
+			{
+				"src": "/keyboards/split/03-1600.webp",
+				"srcset": "/keyboards/split/03-400.webp 400w, /keyboards/split/03-800.webp 800w, /keyboards/split/03-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Test cuts for the plates."
+			},
+			{
+				"src": "/keyboards/split/04-1600.webp",
+				"srcset": "/keyboards/split/04-400.webp 400w, /keyboards/split/04-800.webp 800w, /keyboards/split/04-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The controller PCB."
+			},
+			{
+				"src": "/keyboards/split/05-1600.webp",
+				"srcset": "/keyboards/split/05-400.webp 400w, /keyboards/split/05-800.webp 800w, /keyboards/split/05-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The controller PCB after reflow soldering all the components."
+			},
+			{
+				"src": "/keyboards/split/06-1600.webp",
+				"srcset": "/keyboards/split/06-400.webp 400w, /keyboards/split/06-800.webp 800w, /keyboards/split/06-1600.webp 1600w",
+				"width": 1600,
+				"height": 1200,
+				"caption": "The controller PCB had two traces mixed up; here is the fix."
+			},
+			{
+				"src": "/keyboards/split/07-1600.webp",
+				"srcset": "/keyboards/split/07-400.webp 400w, /keyboards/split/07-800.webp 800w, /keyboards/split/07-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Each key has an individual PCB."
+			},
+			{
+				"src": "/keyboards/split/08-1600.webp",
+				"srcset": "/keyboards/split/08-400.webp 400w, /keyboards/split/08-800.webp 800w, /keyboards/split/08-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "This tester is used for rapid development."
+			},
+			{
+				"src": "/keyboards/split/09-1600.webp",
+				"srcset": "/keyboards/split/09-400.webp 400w, /keyboards/split/09-800.webp 800w, /keyboards/split/09-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "All the LEDs, columns, and rows wired."
+			},
+			{
+				"src": "/keyboards/split/10-1600.webp",
+				"srcset": "/keyboards/split/10-400.webp 400w, /keyboards/split/10-800.webp 800w, /keyboards/split/10-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "An in-depth look at the final wiring job."
+			},
+			{
+				"src": "/keyboards/split/11-1600.webp",
+				"srcset": "/keyboards/split/11-400.webp 400w, /keyboards/split/11-800.webp 800w, /keyboards/split/11-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "A far away look at the final wiring job."
+			},
+			{
+				"src": "/keyboards/split/12-1600.webp",
+				"srcset": "/keyboards/split/12-400.webp 400w, /keyboards/split/12-800.webp 800w, /keyboards/split/12-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Keyboard with the battery inside."
+			},
+			{
+				"src": "/keyboards/split/13-1600.webp",
+				"srcset": "/keyboards/split/13-400.webp 400w, /keyboards/split/13-800.webp 800w, /keyboards/split/13-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Each half assembled without keycaps."
+			},
+			{
+				"src": "/keyboards/split/14-1600.webp",
+				"srcset": "/keyboards/split/14-400.webp 400w, /keyboards/split/14-800.webp 800w, /keyboards/split/14-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Assembled with keycaps."
+			},
+			{
+				"src": "/keyboards/split/15-1600.webp",
+				"srcset": "/keyboards/split/15-400.webp 400w, /keyboards/split/15-800.webp 800w, /keyboards/split/15-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The right half has a joystick for controlling the mouse."
+			},
+			{
+				"src": "/keyboards/split/16-1600.webp",
+				"srcset": "/keyboards/split/16-400.webp 400w, /keyboards/split/16-800.webp 800w, /keyboards/split/16-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The left half lit up."
+			},
+			{
+				"src": "/keyboards/split/17-1600.webp",
+				"srcset": "/keyboards/split/17-400.webp 400w, /keyboards/split/17-800.webp 800w, /keyboards/split/17-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "It has per-key RGB backlighting."
+			},
+			{
+				"src": "/keyboards/split/18-1600.webp",
+				"srcset": "/keyboards/split/18-400.webp 400w, /keyboards/split/18-800.webp 800w, /keyboards/split/18-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Each half also supports variable tenting for better ergonomics."
+			},
+			{
+				"src": "/keyboards/split/19-1600.webp",
+				"srcset": "/keyboards/split/19-400.webp 400w, /keyboards/split/19-800.webp 800w, /keyboards/split/19-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The controller has two USB ports for daisy chaining together."
+			},
+			{
+				"src": "/keyboards/split/20-1600.webp",
+				"srcset": "/keyboards/split/20-400.webp 400w, /keyboards/split/20-800.webp 800w, /keyboards/split/20-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "Keyboards connected together."
+			},
+			{
+				"video": "/keyboards/split/demo.mp4",
+				"poster": "/keyboards/split/demo-800.webp",
+				"width": 1280,
+				"height": 720,
+				"caption": "Demo of the keyboard in action."
+			}
+		]
+	},
+	"wooden": {
+		"title": "Wooden Keyboard",
+		"description": "A handwired keyboard with a case milled from padauk, white backlighting, and media knobs.",
+		"repo": "https://github.com/rpbritton/keyboards",
+		"items": [
+			{
+				"src": "/keyboards/wooden/00-1600.webp",
+				"srcset": "/keyboards/wooden/00-400.webp 400w, /keyboards/wooden/00-800.webp 800w, /keyboards/wooden/00-1600.webp 1600w",
+				"width": 1600,
+				"height": 1009,
+				"caption": "A keyboard made from CNC'ed wood."
+			},
+			{
+				"src": "/keyboards/wooden/01-1600.webp",
+				"srcset": "/keyboards/wooden/01-400.webp 400w, /keyboards/wooden/01-800.webp 800w, /keyboards/wooden/01-1600.webp 1600w",
+				"width": 1600,
+				"height": 732,
+				"caption": "The whole keyboard was handwired."
+			},
+			{
+				"src": "/keyboards/wooden/02-1600.webp",
+				"srcset": "/keyboards/wooden/02-400.webp 400w, /keyboards/wooden/02-800.webp 800w, /keyboards/wooden/02-1600.webp 1600w",
+				"width": 1600,
+				"height": 785,
+				"caption": "Each key has a white LED with brightness adjustment."
+			},
+			{
+				"src": "/keyboards/wooden/03-1600.webp",
+				"srcset": "/keyboards/wooden/03-400.webp 400w, /keyboards/wooden/03-800.webp 800w, /keyboards/wooden/03-1600.webp 1600w",
+				"width": 1600,
+				"height": 1214,
+				"caption": "Very close to running out of pins on the Teensy 2.0."
+			},
+			{
+				"src": "/keyboards/wooden/04-1600.webp",
+				"srcset": "/keyboards/wooden/04-400.webp 400w, /keyboards/wooden/04-800.webp 800w, /keyboards/wooden/04-1600.webp 1600w",
+				"width": 1600,
+				"height": 1065,
+				"caption": "The wiring in all its glory."
+			},
+			{
+				"src": "/keyboards/wooden/05-1600.webp",
+				"srcset": "/keyboards/wooden/05-400.webp 400w, /keyboards/wooden/05-800.webp 800w, /keyboards/wooden/05-1600.webp 1600w",
+				"width": 1600,
+				"height": 659,
+				"caption": "The metal backplate is insulated and has a detachable USB-C port."
+			},
+			{
+				"src": "/keyboards/wooden/06-1600.webp",
+				"srcset": "/keyboards/wooden/06-400.webp 400w, /keyboards/wooden/06-800.webp 800w, /keyboards/wooden/06-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The keyboard has neoprene feet."
+			},
+			{
+				"src": "/keyboards/wooden/07-1600.webp",
+				"srcset": "/keyboards/wooden/07-400.webp 400w, /keyboards/wooden/07-800.webp 800w, /keyboards/wooden/07-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "There are knobs to adjust brightness, volume, and media controls."
+			},
+			{
+				"src": "/keyboards/wooden/08-1600.webp",
+				"srcset": "/keyboards/wooden/08-400.webp 400w, /keyboards/wooden/08-800.webp 800w, /keyboards/wooden/08-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The USB-C port."
+			},
+			{
+				"src": "/keyboards/wooden/09-1600.webp",
+				"srcset": "/keyboards/wooden/09-400.webp 400w, /keyboards/wooden/09-800.webp 800w, /keyboards/wooden/09-1600.webp 1600w",
+				"width": 1600,
+				"height": 1093,
+				"caption": "The wood is padauk."
+			},
+			{
+				"src": "/keyboards/wooden/10-1600.webp",
+				"srcset": "/keyboards/wooden/10-400.webp 400w, /keyboards/wooden/10-800.webp 800w, /keyboards/wooden/10-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The keycaps are called ninja caps since the printing is on the front."
+			},
+			{
+				"src": "/keyboards/wooden/11-1600.webp",
+				"srcset": "/keyboards/wooden/11-400.webp 400w, /keyboards/wooden/11-800.webp 800w, /keyboards/wooden/11-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The LEDs are bright."
+			},
+			{
+				"src": "/keyboards/wooden/12-1600.webp",
+				"srcset": "/keyboards/wooden/12-400.webp 400w, /keyboards/wooden/12-800.webp 800w, /keyboards/wooden/12-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The switches are tactile."
+			},
+			{
+				"src": "/keyboards/wooden/13-1600.webp",
+				"srcset": "/keyboards/wooden/13-400.webp 400w, /keyboards/wooden/13-800.webp 800w, /keyboards/wooden/13-1600.webp 1600w",
+				"width": 1600,
+				"height": 1064,
+				"caption": "The wood is coated and has gold screw mounts visible from the outside."
+			}
+		]
+	}
+}
