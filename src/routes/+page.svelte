@@ -7,7 +7,7 @@
 	<title>Ryan Britton</title>
 	<meta
 		name="description"
-		content="Ryan Britton — software engineer. Projects, keyboard builds, and a searchable birding gallery."
+		content="Ryan Britton — software engineer. Projects and keyboard builds."
 	/>
 </svelte:head>
 

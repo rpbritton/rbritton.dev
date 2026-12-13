@@ -1,4 +1,4 @@
-name: Sync assets
+name: Sync avatar
 
 on:
   schedule:
@@ -7,12 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       force_deploy:
-        description: Deploy even when the album has not changed
+        description: Deploy even when the avatar has not changed
         type: boolean
         default: false
 
 concurrency:
-  group: sync-assets
+  group: sync-avatar
   cancel-in-progress: false
 
 permissions:
@@ -40,12 +40,6 @@ jobs:
 
       - name: Refresh avatar
         run: npm run sync:avatar
-
-      - name: Import album
-        run: npm run import:birds
-
-      - name: Format generated data
-        run: npx prettier --write src/lib/data/birds.json
 
       - name: Check for changes
         id: changes
@@ -86,8 +80,8 @@ jobs:
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'
         run: |
-          git add -A src/lib/data/birds.json static/birds static/avatar.webp static/apple-touch-icon.png static/favicon-32.png static/favicon-64.png
-          git commit -m "Sync assets"
+          git add -A static/avatar.webp static/apple-touch-icon.png static/favicon-32.png static/favicon-64.png
+          git commit -m "Sync avatar"
           git push origin HEAD:main
 
       - name: Deploy to Cloudflare Pages

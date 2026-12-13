@@ -1,8 +1,7 @@
 # rbritton.dev
 
-Personal site for Ryan Britton: a short project index, build logs for custom
-keyboards, and a searchable birding photo gallery with species, place, date, and
-time for every photo.
+Personal site for Ryan Britton: a short project index and build logs for custom
+keyboards.
 
 Built with SvelteKit and Tailwind CSS, prerendered to static files and deployed
 to Cloudflare Pages.
@@ -52,47 +51,13 @@ sync. It copies the current GitHub profile photo into a 460px
 icon, which keeps them sharp on high-density displays. It keeps the existing files if GitHub cannot be reached, so builds
 work offline.
 
-### Birding
+### Avatar sync
 
-`scripts/import-birds.mjs` imports the public Google Photos album linked at the
-top of the script. For each photo it reads the species note and capture time
-from the album, reads GPS coordinates from the original image's EXIF, reverse
-geocodes the place through Nominatim, scales the image to 400/800/1600px WebP
-variants, and writes `src/lib/data/birds.json`. Visually duplicate photos
-(perceptual dHash distance <= 8) are removed automatically.
-
-The gallery groups photos by normalized species name, so notes that differ only
-by capitalization or spacing (for example “Mallard” and “mallard”) share one
-species card. Each card shows the newest cover photo and a photo count; opening
-it cycles through every photo of that species. Photos without a species note
-remain individual “Unidentified bird” entries.
-
-A **Grid / Map** toggle switches to a Leaflet map. Marker locations are grouped
-by GPS; clicking a marker lists the photos taken there, and selecting one opens
-the same lightbox.
-
-```bash
-npm run import:birds          # reuse existing output, import new photos
-npm run import:birds -- --force
-```
-
-Photos must be public in the shared album. The album originals are downloaded
-temporarily for EXIF data but only the optimized variants are committed. New
-coordinates are geocoded at most once per second and cached in the generated
-manifest, so re-runs do not repeat Nominatim requests.
-
-### Daily sync
-
-`.github/workflows/sync-assets.yml` runs `npm run sync:avatar` and
-`npm run import:birds` every day at 06:17 UTC and can also be started manually
-from the Actions tab. It commits changes to `src/lib/data/birds.json`,
-`static/birds/`, and the avatar/icon files, then builds and deploys to Cloudflare
+`.github/workflows/sync-avatar.yml` runs `npm run sync:avatar` every day at
+06:17 UTC and can also be started manually from the Actions tab. It commits
+changes to the avatar and icon files, then builds and deploys to Cloudflare
 Pages. When nothing changed it exits without deploying; the manual trigger has a
 `force_deploy` option for redeploying after a failed deploy.
-
-Existing photos are reused, so a run normally only downloads and processes new
-album entries. Adding a photo with an older capture date can renumber the
-generated `bird-NNN` files and produce a larger diff; new photos normally append.
 
 If `main` requires signed commits, create a passphrase-less SSH signing key and
 add it to the repository:

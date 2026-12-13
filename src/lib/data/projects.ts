@@ -30,7 +30,8 @@ export const projects: Project[] = [
 	{
 		title: 'Birding',
 		description: 'Photos of birds I have seen, with the species, place, and time noted.',
-		href: '/birding/'
+		href: 'https://birding.rbritton.dev',
+		external: true
 	},
 	{
 		title: 'CKL Keyboard Layout',
