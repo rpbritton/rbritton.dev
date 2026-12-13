@@ -14,8 +14,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"lint": "prettier --check .",
 		"format": "prettier --write .",
-		"sync:avatar": "node scripts/sync-avatar.mjs",
-		"optimize:keyboards": "node scripts/optimize-keyboards.mjs"
+		"sync:avatar": "node scripts/sync-avatar.mjs"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^3.0.10",

@@ -72,20 +72,6 @@ repository secret. Without it the sync commit is unsigned, and a branch rule
 requiring signatures will reject the push. If `main` requires pull requests
 instead of direct pushes, this workflow needs to be changed to open a PR.
 
-### Keyboards
-
-The original camera files are not stored in this repository. To regenerate the
-galleries, put the original images back in `projects/split-keyboard/imgs` and
-`projects/wooden-keyboard/imgs` (the paths the script expects), then run:
-
-```bash
-npm run optimize:keyboards
-```
-
-The script writes WebP variants under `static/keyboards/` and the captions to
-`src/lib/data/keyboards.json`. The legacy `projects/*/index.html` pages were
-replaced by the SvelteKit routes at the same URLs.
-
 ## Notes
 
 - The email address is assembled in the browser from character codes, so it does
