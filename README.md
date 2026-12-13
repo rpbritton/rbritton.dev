@@ -67,6 +67,10 @@ species card. Each card shows the newest cover photo and a photo count; opening
 it cycles through every photo of that species. Photos without a species note
 remain individual “Unidentified bird” entries.
 
+A **Grid / Map** toggle switches to a Leaflet map. Marker locations are grouped
+by GPS; clicking a marker lists the photos taken there, and selecting one opens
+the same lightbox.
+
 ```bash
 npm run import:birds          # reuse existing output, import new photos
 npm run import:birds -- --force

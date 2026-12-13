@@ -6,12 +6,14 @@
 		items,
 		label = 'photo',
 		layout = 'grid',
-		showCaptions = false
+		showCaptions = false,
+		showGrid = true
 	}: {
 		items: GalleryItem[];
 		label?: string;
 		layout?: 'grid' | 'justified';
 		showCaptions?: boolean;
+		showGrid?: boolean;
 	} = $props();
 
 	let dialog: HTMLDialogElement | undefined = $state();
@@ -40,14 +42,32 @@
 			: (item.caption ?? '');
 	}
 
+	async function showDialog() {
+		await tick();
+		if (!dialog?.open) dialog?.showModal();
+		document.documentElement.style.overflow = 'hidden';
+	}
+
 	async function open(at: number) {
 		const item = items[at];
 		const photos = item.photos?.length ? item.photos : null;
 		group = photos;
 		index = photos ? 0 : at;
-		await tick();
-		dialog?.showModal();
-		document.documentElement.style.overflow = 'hidden';
+		await showDialog();
+	}
+
+	export async function openPhoto(src: string) {
+		const cardIndex = items.findIndex((item) =>
+			item.photos ? item.photos.some((photo) => photo.src === src) : item.src === src
+		);
+		if (cardIndex === -1) return;
+
+		const item = items[cardIndex];
+		const photos = item.photos?.length ? item.photos : null;
+		const photoIndex = photos ? photos.findIndex((photo) => photo.src === src) : -1;
+		group = photos;
+		index = photos ? Math.max(0, photoIndex) : cardIndex;
+		await showDialog();
 	}
 
 	function close() {
@@ -85,9 +105,11 @@
 </script>
 
 <div
-	class={layout === 'justified'
-		? 'flex flex-wrap gap-2'
-		: 'grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3'}
+	class={!showGrid
+		? 'hidden'
+		: layout === 'justified'
+			? 'flex flex-wrap gap-2'
+			: 'grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3'}
 >
 	{#each items as item, i (item.src ?? item.poster ?? item.title)}
 		{@const ratio = item.width / item.height}

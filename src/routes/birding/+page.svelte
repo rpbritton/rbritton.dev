@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BirdMap from '$lib/components/BirdMap.svelte';
 	import Gallery from '$lib/components/Gallery.svelte';
 	import birds from '$lib/data/birds.json';
 
@@ -37,12 +38,16 @@
 		meta: string;
 		caption: string;
 		mapUrl?: string;
+		thumb: string;
+		latitude: number | null;
+		longitude: number | null;
 		rawSpecies: string;
 		speciesKey: string;
 		search: string;
 	};
 
 	type SpeciesCard = PhotoItem & { photos: PhotoItem[] };
+	type GalleryApi = { openPhoto: (src: string) => void };
 
 	const allPhotos: PhotoItem[] = birds.photos.map((photo) => {
 		const taken = new Date(photo.takenAt ?? `${photo.date}T12:00:00Z`);
@@ -71,6 +76,9 @@
 			meta: when,
 			caption: [subtitle, when].filter(Boolean).join(' · '),
 			mapUrl,
+			thumb: photo.src.replace('-1600.webp', '-400.webp'),
+			latitude: photo.latitude,
+			longitude: photo.longitude,
 			rawSpecies,
 			speciesKey,
 			search: fold(
@@ -115,7 +123,6 @@
 		});
 	}
 
-	const allGroups = groupPhotos(allPhotos);
 	const photoCount = allPhotos.length;
 	const speciesCount = new Set(
 		allPhotos.filter((photo) => photo.rawSpecies).map((photo) => photo.speciesKey)
@@ -123,17 +130,16 @@
 
 	let query = $state('');
 	let searchInput: HTMLInputElement | undefined = $state();
+	let view: 'grid' | 'map' = $state('grid');
+	let gallery = $state<GalleryApi>();
 
-	const filteredGroups = $derived.by(() => {
+	const matchingPhotos = $derived.by(() => {
 		const needle = fold(query.trim());
-		return needle
-			? groupPhotos(allPhotos.filter((photo) => photo.search.includes(needle)))
-			: allGroups;
+		return needle ? allPhotos.filter((photo) => photo.search.includes(needle)) : allPhotos;
 	});
 
-	const filteredPhotoCount = $derived(
-		filteredGroups.reduce((count, group) => count + group.photos.length, 0)
-	);
+	const filteredGroups = $derived(groupPhotos(matchingPhotos));
+	const filteredPhotoCount = $derived(matchingPhotos.length);
 
 	function onWindowKeydown(event: KeyboardEvent) {
 		if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -229,28 +235,68 @@
 				</button>
 			{/if}
 		</label>
-		<p class="mt-2 text-xs text-stone-500 dark:text-stone-400" aria-live="polite">
-			{#if query}
-				{filteredGroups.length}
-				{filteredGroups.length === 1 ? 'match' : 'matches'} ·
-				{filteredPhotoCount}
-				{filteredPhotoCount === 1 ? 'photo' : 'photos'}
-			{:else}
-				{speciesCount} species · {photoCount} {photoCount === 1 ? 'photo' : 'photos'}
-			{/if}
-			{#if birds.duplicatesRemoved > 0}
-				<span> · {birds.duplicatesRemoved} duplicates hidden</span>
-			{/if}
-		</p>
+		<div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+			<p class="text-xs text-stone-500 dark:text-stone-400" aria-live="polite">
+				{#if query}
+					{filteredGroups.length}
+					{filteredGroups.length === 1 ? 'match' : 'matches'} ·
+					{filteredPhotoCount}
+					{filteredPhotoCount === 1 ? 'photo' : 'photos'}
+				{:else}
+					{speciesCount} species · {photoCount} {photoCount === 1 ? 'photo' : 'photos'}
+				{/if}
+				{#if birds.duplicatesRemoved > 0}
+					<span> · {birds.duplicatesRemoved} duplicates hidden</span>
+				{/if}
+			</p>
+
+			<div
+				class="flex rounded-md border border-stone-200 bg-white p-0.5 dark:border-stone-800 dark:bg-stone-900"
+				role="group"
+				aria-label="View"
+			>
+				<button
+					type="button"
+					onclick={() => (view = 'grid')}
+					aria-pressed={view === 'grid'}
+					class="rounded px-2.5 py-1 text-xs font-medium transition-colors {view === 'grid'
+						? 'bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900'
+						: 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'}"
+				>
+					Grid
+				</button>
+				<button
+					type="button"
+					onclick={() => (view = 'map')}
+					aria-pressed={view === 'map'}
+					class="rounded px-2.5 py-1 text-xs font-medium transition-colors {view === 'map'
+						? 'bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900'
+						: 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100'}"
+				>
+					Map
+				</button>
+			</div>
+		</div>
 	</div>
 
 	{#if filteredGroups.length}
 		<Gallery
+			bind:this={gallery}
 			items={filteredGroups}
 			layout={filteredGroups.length < 3 ? 'grid' : 'justified'}
 			showCaptions
+			showGrid={view === 'grid'}
 			label="bird photo"
 		/>
+
+		{#if view === 'map'}
+			<div class="mt-1">
+				<p class="mb-3 text-xs text-stone-500 dark:text-stone-400">
+					Locations are grouped by GPS. Click a marker to see the photos taken there.
+				</p>
+				<BirdMap photos={matchingPhotos} onSelect={(src) => gallery?.openPhoto(src)} />
+			</div>
+		{/if}
 	{:else}
 		<div
 			class="rounded-lg border border-dashed border-stone-300 px-6 py-16 text-center dark:border-stone-700"

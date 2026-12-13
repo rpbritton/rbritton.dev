@@ -28,6 +28,75 @@
 		-webkit-appearance: none;
 	}
 
+	.leaflet-container {
+		@apply bg-stone-100 font-sans dark:bg-stone-900;
+	}
+
+	.leaflet-container .leaflet-popup-content-wrapper,
+	.leaflet-container .leaflet-popup-tip {
+		@apply bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100;
+	}
+
+	.leaflet-container .leaflet-popup-content {
+		@apply m-3;
+	}
+
+	.leaflet-container .leaflet-control-attribution {
+		@apply bg-white/80 text-stone-500 dark:bg-stone-900/80 dark:text-stone-400;
+	}
+
+	.leaflet-container .leaflet-bar a {
+		@apply bg-white text-stone-900 dark:bg-stone-800 dark:text-stone-100;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.leaflet-tile-pane {
+			filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+		}
+	}
+
+	.leaflet-container .bird-pin {
+		background: transparent;
+		border: 0;
+	}
+
+	.bird-pin span {
+		display: block;
+		width: 15px;
+		height: 15px;
+		margin: 1.5px;
+		border: 2px solid #0f766e;
+		border-radius: 9999px;
+		background: #14b8a6;
+		box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+	}
+
+	.leaflet-container .bird-cluster {
+		background: transparent;
+		border: 0;
+	}
+
+	.bird-cluster span {
+		display: flex;
+		width: 100%;
+		height: 100%;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid #fff;
+		border-radius: 9999px;
+		background: #0f766e;
+		box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+		color: #fff;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.bird-cluster span {
+			border-color: #0c0a09;
+		}
+	}
+
 	:focus-visible {
 		@apply outline-2 outline-offset-2 outline-stone-900 dark:outline-stone-100;
 	}
