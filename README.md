@@ -48,8 +48,8 @@ npx wrangler pages deploy build --project-name=rbritton-dev
 
 `scripts/sync-avatar.mjs` runs before every production build and in the daily
 sync. It copies the current GitHub profile photo into a 460px
-`static/avatar.webp` plus the icon files, which keeps it sharp on high-density
-displays. It keeps the existing files if GitHub cannot be reached, so builds
+`static/avatar.webp` plus the circular favicon files and square Apple touch
+icon, which keeps them sharp on high-density displays. It keeps the existing files if GitHub cannot be reached, so builds
 work offline.
 
 ### Birding
@@ -79,7 +79,7 @@ manifest, so re-runs do not repeat Nominatim requests.
 
 ### Daily sync
 
-`.github/workflows/sync-birds.yml` runs `npm run sync:avatar` and
+`.github/workflows/sync-assets.yml` runs `npm run sync:avatar` and
 `npm run import:birds` every day at 06:17 UTC and can also be started manually
 from the Actions tab. It commits changes to `src/lib/data/birds.json`,
 `static/birds/`, and the avatar/icon files, then builds and deploys to Cloudflare

@@ -1,4 +1,4 @@
-name: Sync album and avatar
+name: Sync assets
 
 on:
   schedule:
@@ -12,7 +12,7 @@ on:
         default: false
 
 concurrency:
-  group: sync-birds
+  group: sync-assets
   cancel-in-progress: false
 
 permissions:
@@ -86,8 +86,8 @@ jobs:
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'
         run: |
-          git add -A src/lib/data/birds.json static/birds static/avatar.webp static/apple-touch-icon.png static/favicon-32.png
-          git commit -m "Sync album and avatar"
+          git add -A src/lib/data/birds.json static/birds static/avatar.webp static/apple-touch-icon.png static/favicon-32.png static/favicon-64.png
+          git commit -m "Sync assets"
           git push origin HEAD:main
 
       - name: Deploy to Cloudflare Pages

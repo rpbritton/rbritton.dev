@@ -38,10 +38,21 @@ async function main() {
 		'static/apple-touch-icon.png',
 		await image.clone().resize(180, 180, { fit: 'cover' }).png().toBuffer()
 	);
-	await writeFile(
-		'static/favicon-32.png',
-		await image.clone().resize(32, 32, { fit: 'cover' }).png().toBuffer()
-	);
+
+	for (const size of [32, 64]) {
+		const mask = Buffer.from(
+			`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#fff"/></svg>`
+		);
+		await writeFile(
+			`static/favicon-${size}.png`,
+			await image
+				.clone()
+				.resize(size, size, { fit: 'cover' })
+				.composite([{ input: mask, blend: 'dest-in' }])
+				.png()
+				.toBuffer()
+		);
+	}
 	console.log('refreshed avatar and icons from GitHub');
 }
 
