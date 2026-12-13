@@ -74,6 +74,10 @@
 		dialog?.close();
 	}
 
+	function onBackdropClick(event: MouseEvent) {
+		if (event.target === dialog) close();
+	}
+
 	function onClose() {
 		index = null;
 		group = null;
@@ -199,6 +203,7 @@
 
 <dialog
 	bind:this={dialog}
+	onclick={onBackdropClick}
 	onclose={onClose}
 	onkeydown={onKeydown}
 	aria-label={`${label} viewer`}

@@ -28,6 +28,10 @@
 		-webkit-appearance: none;
 	}
 
+	dialog::backdrop {
+		cursor: zoom-out;
+	}
+
 	.leaflet-container {
 		@apply bg-stone-100 font-sans dark:bg-stone-900;
 	}
