@@ -55,8 +55,8 @@ jobs:
         env:
           SSH_SIGNING_KEY: ${{ secrets.SSH_SIGNING_KEY }}
         run: |
-          git config user.name "Ryan Britton"
-          git config user.email "git@rbritton.dev"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$SSH_SIGNING_KEY" ]; then
             mkdir -p "$HOME/.ssh"
             printf '%s\n' "$SSH_SIGNING_KEY" > "$HOME/.ssh/rbritton-signing-key"
