@@ -69,6 +69,31 @@ temporarily for EXIF data but only the optimized variants are committed. New
 coordinates are geocoded at most once per second and cached in the generated
 manifest, so re-runs do not repeat Nominatim requests.
 
+### Daily album sync
+
+`.github/workflows/sync-birds.yml` runs `npm run import:birds` every day at
+06:17 UTC and can also be started manually from the Actions tab. It commits
+changes to `src/lib/data/birds.json` and `static/birds/`, then builds and deploys
+to Cloudflare Pages. When nothing changed it exits without deploying; the manual
+trigger has a `force_deploy` option for redeploying after a failed deploy.
+
+Existing photos are reused, so a run normally only downloads and processes new
+album entries. Adding a photo with an older capture date can renumber the
+generated `bird-NNN` files and produce a larger diff; new photos normally append.
+
+If `main` requires signed commits, create a passphrase-less SSH signing key and
+add it to the repository:
+
+```bash
+ssh-keygen -t ed25519 -C "rbritton.dev sync" -f rbritton-sync -N ""
+```
+
+Add `rbritton-sync.pub` to GitHub under **Settings → SSH and GPG keys → New SSH
+key → Signing Key**, and add the private key contents as the `SSH_SIGNING_KEY`
+repository secret. Without it the sync commit is unsigned, and a branch rule
+requiring signatures will reject the push. If `main` requires pull requests
+instead of direct pushes, this workflow needs to be changed to open a PR.
+
 ### Keyboards
 
 The original camera files are not stored in this repository. To regenerate the

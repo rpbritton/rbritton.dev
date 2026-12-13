@@ -1,0 +1,96 @@
+name: Sync birding album
+
+on:
+  schedule:
+    # Daily at 06:17 UTC. Adjust the cron expression if you want a different time.
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: Deploy even when the album has not changed
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-birds
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Import album
+        run: npm run import:birds
+
+      - name: Format generated data
+        run: npx prettier --write src/lib/data/birds.json
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure git
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          SSH_SIGNING_KEY: ${{ secrets.SSH_SIGNING_KEY }}
+        run: |
+          git config user.name "Ryan Britton"
+          git config user.email "git@rbritton.dev"
+          if [ -n "$SSH_SIGNING_KEY" ]; then
+            mkdir -p "$HOME/.ssh"
+            printf '%s\n' "$SSH_SIGNING_KEY" > "$HOME/.ssh/rbritton-signing-key"
+            chmod 600 "$HOME/.ssh/rbritton-signing-key"
+            git config gpg.format ssh
+            git config user.signingkey "$HOME/.ssh/rbritton-signing-key"
+            git config commit.gpgsign true
+            echo "Commits will be SSH-signed."
+          else
+            echo "::warning::SSH_SIGNING_KEY is not set; the sync commit will be unsigned."
+          fi
+
+      - name: Check
+        if: steps.changes.outputs.changed == 'true'
+        run: npm run check
+
+      - name: Build
+        if: steps.changes.outputs.changed == 'true' || inputs.force_deploy == true
+        run: npm run build
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git add -A src/lib/data/birds.json static/birds
+          git commit -m "Sync birding album"
+          git push origin HEAD:main
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.changes.outputs.changed == 'true' || inputs.force_deploy == true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build --project-name=rbritton-dev
