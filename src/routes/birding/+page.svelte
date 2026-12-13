@@ -27,18 +27,39 @@
 			.toLowerCase();
 	}
 
-	const items = birds.photos.map((photo) => {
+	type PhotoItem = {
+		src: string;
+		srcset: string;
+		width: number;
+		height: number;
+		title: string;
+		subtitle: string;
+		meta: string;
+		caption: string;
+		mapUrl?: string;
+		rawSpecies: string;
+		speciesKey: string;
+		search: string;
+	};
+
+	type SpeciesCard = PhotoItem & { photos: PhotoItem[] };
+
+	const allPhotos: PhotoItem[] = birds.photos.map((photo) => {
 		const taken = new Date(photo.takenAt ?? `${photo.date}T12:00:00Z`);
 		const date = dateFormat.format(taken);
 		const longDate = longDateFormat.format(taken);
 		const time = photo.time ? timeFormat.format(taken) : '';
 		const when = [date, time].filter(Boolean).join(' · ');
-		const title = photo.species || 'Unidentified bird';
+		const rawSpecies = photo.species;
+		const title = rawSpecies || 'Unidentified bird';
 		const subtitle = photo.location;
 		const mapUrl =
 			typeof photo.latitude === 'number' && typeof photo.longitude === 'number'
 				? `https://www.openstreetmap.org/?mlat=${photo.latitude}&mlon=${photo.longitude}#map=10/${photo.latitude}/${photo.longitude}`
 				: undefined;
+		const speciesKey = rawSpecies
+			? `species:${fold(rawSpecies).replace(/\s+/g, ' ').trim()}`
+			: `unidentified:${photo.id}`;
 
 		return {
 			src: photo.src,
@@ -50,23 +71,69 @@
 			meta: when,
 			caption: [subtitle, when].filter(Boolean).join(' · '),
 			mapUrl,
+			rawSpecies,
+			speciesKey,
 			search: fold(
-				[photo.species, photo.location, date, longDate, time, photo.date].filter(Boolean).join(' ')
+				[rawSpecies, title, photo.location, date, longDate, time, photo.date]
+					.filter(Boolean)
+					.join(' ')
 			)
 		};
 	});
 
+	function titleScore(value: string) {
+		return (value.match(/[A-Z]/g) ?? []).length;
+	}
+
+	function groupPhotos(photos: PhotoItem[]): SpeciesCard[] {
+		const groups = new Map<string, { photos: PhotoItem[]; names: Map<string, number> }>();
+
+		for (const photo of photos) {
+			let group = groups.get(photo.speciesKey);
+			if (!group) {
+				group = { photos: [], names: new Map() };
+				groups.set(photo.speciesKey, group);
+			}
+			group.photos.push(photo);
+			if (photo.rawSpecies) {
+				group.names.set(photo.rawSpecies, (group.names.get(photo.rawSpecies) ?? 0) + 1);
+			}
+		}
+
+		return [...groups.values()].map((group) => {
+			let title = 'Unidentified bird';
+			let best = 0;
+			for (const [name, count] of group.names) {
+				if (count > best || (count === best && titleScore(name) > titleScore(title))) {
+					title = name;
+					best = count;
+				}
+			}
+			const photos = group.photos.map((photo) => ({ ...photo, title }));
+			const cover = photos[0];
+			return { ...cover, title, photos };
+		});
+	}
+
+	const allGroups = groupPhotos(allPhotos);
+	const photoCount = allPhotos.length;
 	const speciesCount = new Set(
-		items.map((item) => item.title).filter((title) => title !== 'Unidentified bird')
+		allPhotos.filter((photo) => photo.rawSpecies).map((photo) => photo.speciesKey)
 	).size;
 
 	let query = $state('');
 	let searchInput: HTMLInputElement | undefined = $state();
 
-	const filtered = $derived.by(() => {
+	const filteredGroups = $derived.by(() => {
 		const needle = fold(query.trim());
-		return needle ? items.filter((item) => item.search.includes(needle)) : items;
+		return needle
+			? groupPhotos(allPhotos.filter((photo) => photo.search.includes(needle)))
+			: allGroups;
 	});
+
+	const filteredPhotoCount = $derived(
+		filteredGroups.reduce((count, group) => count + group.photos.length, 0)
+	);
 
 	function onWindowKeydown(event: KeyboardEvent) {
 		if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -102,8 +169,8 @@
 	<header class="mb-8 max-w-2xl">
 		<h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Birding</h1>
 		<p class="mt-2 text-sm leading-relaxed text-stone-500 dark:text-stone-400">
-			{birds.photoCount} photos of {speciesCount} species, with the place, date, and time noted. The full
-			album lives on
+			{photoCount} photos of {speciesCount} species, with the place, date, and time noted. The full album
+			lives on
 			<a
 				href={birds.album}
 				target="_blank"
@@ -163,15 +230,27 @@
 			{/if}
 		</label>
 		<p class="mt-2 text-xs text-stone-500 dark:text-stone-400" aria-live="polite">
-			{#if query}{filtered.length} of {items.length} photos{:else}{items.length} photos{/if}
+			{#if query}
+				{filteredGroups.length}
+				{filteredGroups.length === 1 ? 'match' : 'matches'} ·
+				{filteredPhotoCount}
+				{filteredPhotoCount === 1 ? 'photo' : 'photos'}
+			{:else}
+				{speciesCount} species · {photoCount} {photoCount === 1 ? 'photo' : 'photos'}
+			{/if}
 			{#if birds.duplicatesRemoved > 0}
 				<span> · {birds.duplicatesRemoved} duplicates hidden</span>
 			{/if}
 		</p>
 	</div>
 
-	{#if filtered.length}
-		<Gallery items={filtered} layout="justified" showCaptions label="bird photo" />
+	{#if filteredGroups.length}
+		<Gallery
+			items={filteredGroups}
+			layout={filteredGroups.length < 3 ? 'grid' : 'justified'}
+			showCaptions
+			label="bird photo"
+		/>
 	{:else}
 		<div
 			class="rounded-lg border border-dashed border-stone-300 px-6 py-16 text-center dark:border-stone-700"

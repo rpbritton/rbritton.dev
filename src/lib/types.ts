@@ -8,6 +8,7 @@ export type GalleryItem = {
 	subtitle?: string;
 	meta?: string;
 	mapUrl?: string;
+	photos?: GalleryItem[];
 	video?: string;
 	poster?: string;
 };

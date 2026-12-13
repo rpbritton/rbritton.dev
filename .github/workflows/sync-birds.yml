@@ -1,4 +1,4 @@
-name: Sync birding album
+name: Sync album and avatar
 
 on:
   schedule:
@@ -37,6 +37,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Refresh avatar
+        run: npm run sync:avatar
 
       - name: Import album
         run: npm run import:birds
@@ -83,8 +86,8 @@ jobs:
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'
         run: |
-          git add -A src/lib/data/birds.json static/birds
-          git commit -m "Sync birding album"
+          git add -A src/lib/data/birds.json static/birds static/avatar.webp static/apple-touch-icon.png static/favicon-32.png
+          git commit -m "Sync album and avatar"
           git push origin HEAD:main
 
       - name: Deploy to Cloudflare Pages

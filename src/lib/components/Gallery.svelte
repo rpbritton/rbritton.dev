@@ -17,8 +17,10 @@
 	let dialog: HTMLDialogElement | undefined = $state();
 	let video: HTMLVideoElement | undefined = $state();
 	let index: number | null = $state(null);
+	let group: GalleryItem[] | null = $state(null);
 
-	const current = $derived(index === null ? null : items[index]);
+	const activeItems = $derived(group ?? items);
+	const current = $derived(index === null ? null : activeItems[index]);
 	const dialogWidth = $derived(
 		current
 			? `min(calc(100vw - 1rem), calc((100dvh - 10rem) * ${current.width / current.height}), 76rem)`
@@ -26,9 +28,9 @@
 	);
 
 	$effect(() => {
-		if (index !== null && index >= items.length) {
-			index = items.length ? 0 : null;
-			if (!items.length) dialog?.close();
+		if (index !== null && index >= activeItems.length) {
+			index = activeItems.length ? 0 : null;
+			if (!activeItems.length) dialog?.close();
 		}
 	});
 
@@ -39,7 +41,10 @@
 	}
 
 	async function open(at: number) {
-		index = at;
+		const item = items[at];
+		const photos = item.photos?.length ? item.photos : null;
+		group = photos;
+		index = photos ? 0 : at;
 		await tick();
 		dialog?.showModal();
 		document.documentElement.style.overflow = 'hidden';
@@ -51,14 +56,15 @@
 
 	function onClose() {
 		index = null;
+		group = null;
 		document.documentElement.style.overflow = '';
 		video?.pause();
 	}
 
 	function step(delta: number) {
-		if (index === null) return;
+		if (index === null || activeItems.length < 2) return;
 		video?.pause();
-		index = (index + delta + items.length) % items.length;
+		index = (index + delta + activeItems.length) % activeItems.length;
 	}
 
 	onDestroy(() => {
@@ -90,7 +96,9 @@
 			onclick={() => open(i)}
 			class="group min-w-0 text-left focus-visible:z-10"
 			style={layout === 'justified' ? `flex: ${ratio} 1 ${Math.round(ratio * 220)}px;` : undefined}
-			aria-label={`Open ${label} ${i + 1}${item.title ? `: ${item.title}` : item.caption ? `: ${item.caption}` : ''}`}
+			aria-label={item.photos && item.photos.length > 1
+				? `Open ${item.title ?? 'photo'}, ${item.photos.length} photos`
+				: `Open ${label} ${i + 1}${item.title ? `: ${item.title}` : item.caption ? `: ${item.caption}` : ''}`}
 		>
 			<span
 				class="relative block overflow-hidden rounded-md bg-stone-100 dark:bg-stone-900"
@@ -136,6 +144,13 @@
 							? 'block h-auto w-full transition duration-300 group-hover:scale-[1.02]'
 							: 'h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]'}
 					/>
+				{/if}
+
+				{#if item.photos && item.photos.length > 1}
+					<span
+						class="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm"
+						>{item.photos.length} photos</span
+					>
 				{/if}
 			</span>
 
@@ -210,7 +225,7 @@
 					</svg>
 				</button>
 
-				{#if items.length > 1}
+				{#if activeItems.length > 1}
 					<button
 						type="button"
 						onclick={() => step(-1)}
@@ -289,7 +304,7 @@
 					{/if}
 				</div>
 				<span class="shrink-0 tabular-nums text-stone-400 dark:text-stone-500"
-					>{(index ?? 0) + 1} / {items.length}</span
+					>{(index ?? 0) + 1} / {activeItems.length}</span
 				>
 			</div>
 		</div>

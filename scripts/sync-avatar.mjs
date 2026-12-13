@@ -32,7 +32,7 @@ async function main() {
 	const image = sharp(buffer).rotate();
 	await writeFile(
 		'static/avatar.webp',
-		await image.clone().resize(240, 240, { fit: 'cover' }).webp({ quality: 82 }).toBuffer()
+		await image.clone().resize(460, 460, { fit: 'cover' }).webp({ quality: 90 }).toBuffer()
 	);
 	await writeFile(
 		'static/apple-touch-icon.png',

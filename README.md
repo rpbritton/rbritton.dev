@@ -46,9 +46,11 @@ npx wrangler pages deploy build --project-name=rbritton-dev
 
 ### Avatar
 
-`scripts/sync-avatar.mjs` runs before every production build and copies the
-current GitHub profile photo into `static/avatar.webp` and the icon files. It
-keeps the existing files if GitHub cannot be reached, so builds work offline.
+`scripts/sync-avatar.mjs` runs before every production build and in the daily
+sync. It copies the current GitHub profile photo into a 460px
+`static/avatar.webp` plus the icon files, which keeps it sharp on high-density
+displays. It keeps the existing files if GitHub cannot be reached, so builds
+work offline.
 
 ### Birding
 
@@ -58,6 +60,12 @@ from the album, reads GPS coordinates from the original image's EXIF, reverse
 geocodes the place through Nominatim, scales the image to 400/800/1600px WebP
 variants, and writes `src/lib/data/birds.json`. Visually duplicate photos
 (perceptual dHash distance <= 8) are removed automatically.
+
+The gallery groups photos by normalized species name, so notes that differ only
+by capitalization or spacing (for example “Mallard” and “mallard”) share one
+species card. Each card shows the newest cover photo and a photo count; opening
+it cycles through every photo of that species. Photos without a species note
+remain individual “Unidentified bird” entries.
 
 ```bash
 npm run import:birds          # reuse existing output, import new photos
@@ -69,13 +77,14 @@ temporarily for EXIF data but only the optimized variants are committed. New
 coordinates are geocoded at most once per second and cached in the generated
 manifest, so re-runs do not repeat Nominatim requests.
 
-### Daily album sync
+### Daily sync
 
-`.github/workflows/sync-birds.yml` runs `npm run import:birds` every day at
-06:17 UTC and can also be started manually from the Actions tab. It commits
-changes to `src/lib/data/birds.json` and `static/birds/`, then builds and deploys
-to Cloudflare Pages. When nothing changed it exits without deploying; the manual
-trigger has a `force_deploy` option for redeploying after a failed deploy.
+`.github/workflows/sync-birds.yml` runs `npm run sync:avatar` and
+`npm run import:birds` every day at 06:17 UTC and can also be started manually
+from the Actions tab. It commits changes to `src/lib/data/birds.json`,
+`static/birds/`, and the avatar/icon files, then builds and deploys to Cloudflare
+Pages. When nothing changed it exits without deploying; the manual trigger has a
+`force_deploy` option for redeploying after a failed deploy.
 
 Existing photos are reused, so a run normally only downloads and processes new
 album entries. Adding a photo with an older capture date can renumber the
